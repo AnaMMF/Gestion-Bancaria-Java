@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.models;
 
 /**
  * En esta clase, que hereda de CuentaBancaria, se registra el interes que tendra este tipo de cuenta.
@@ -35,11 +35,11 @@ public class CuentaAhorro extends CuentaBancaria {
     
     /**
      * Metodo que sobreescribe el String de su padre. Se encarga de mostrar la informacion de la cuenta. En este caso titular, saldo, IBAN, y el tipo de interes anual de la cuenta.
-     * @return devolverInfoString
+     * @return returnInfoString
      */
     @Override
-    public String devolverInfoString(){
-        return super.devolverInfoString() + ", tipoInteresAnual=" + tipoInteresAnual;
+    public String returnInfoString(){
+        return super.returnInfoString() + ", tipoInteresAnual=" + tipoInteresAnual;
     }
     
 }

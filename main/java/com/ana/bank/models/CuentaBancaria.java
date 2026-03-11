@@ -2,13 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.models;
+
+import com.ana.bank.interfaces.Printable;
 
 /**
  * En esta clase, que es clase padre, se implementa la interfaz Imprimible.
  * @author Ana María Moya Fernández
  */
-public abstract class CuentaBancaria implements Imprimible {
+public abstract class CuentaBancaria implements Printable {
     
     private Persona titular;
     private double saldo;
@@ -52,11 +54,11 @@ public abstract class CuentaBancaria implements Imprimible {
     
     /**
      * Metodo String que hace uso de Imprimible y se encarga de devolver los datos almacenados en los atributos de la clase CuentaBancaria.
-     * @return devolverInfoString
+     * @return returnInfoString
      */
     @Override
-    public String devolverInfoString(){
-        return "titular=" + titular.devolverInfoString() + ", saldo=" + saldo + ", IBAN=" + IBAN;
+    public String returnInfoString(){
+        return "titular=" + titular.returnInfoString() + ", saldo=" + saldo + ", IBAN=" + IBAN;
     }
 
 }

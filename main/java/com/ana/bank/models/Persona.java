@@ -2,13 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.models;
+
+import com.ana.bank.interfaces.Printable;
 
 /**
  * En esta clase, que implementa la interfaz Imprimible, se registran los datos del titular asociado a la cuenta.
  * @author Ana María Moya Fernández
  */
-public class Persona implements Imprimible {
+public class Persona implements Printable {
 
     private String nombre;
     private String apellidos;
@@ -52,10 +54,10 @@ public class Persona implements Imprimible {
 
     /**
      * Metodo que se encarga de mostrar la informacion de la cuenta. En este caso titular, saldo e IBAN del titular de la cuenta.
-     * @return devolverInfoString
+     * @return returnInfoString
      */
     @Override
-    public String devolverInfoString() {
+    public String returnInfoString() {
         return "Nombre=" + nombre + ", Apellidos=" + apellidos + ", DNI=" + DNI;
     }
     

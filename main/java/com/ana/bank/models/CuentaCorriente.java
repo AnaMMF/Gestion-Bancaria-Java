@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.models;
 
 /**
  * En esta clase, que hereda de CuentaBancaria, se registra entidades autorizadas para cobrar recibos de la cuenta.
@@ -35,11 +35,11 @@ public abstract class CuentaCorriente extends CuentaBancaria {
     
     /**
      * Metodo que sobreescribe el String de su padre. Se encarga de mostrar la informacion de la cuenta. En este caso titular, saldo, IBAN, y una lista de entidades.
-     * @return devolverInfoString
+     * @return returnInfoString
      */
     @Override
-    public String devolverInfoString(){
-        return super.devolverInfoString() + ", listaEntidades=" + listaEntidades;
+    public String returnInfoString(){
+        return super.returnInfoString() + ", listaEntidades=" + listaEntidades;
     }
 
 }

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.models;
 
 
 /**
@@ -59,11 +59,11 @@ public class CuentaCorrienteEmpresa extends CuentaCorriente {
     
     /**
      * Metodo que sobreescribe el String de su padre. Se encarga de mostrar la informacion de la cuenta. En este caso titular, saldo, IBAN, y los tipo de interes por descubierto de la cuenta.
-     * @return devolverInfoString
+     * @return returnInfoString
      */
     @Override
-    public String devolverInfoString(){
-        return super.devolverInfoString() + ", maximoDescubierto=" + maximoDescubierto + ", tipoInteresDescubierto=" + tipoInteresDescubierto + ", comisionFijaDescubierto=" + comisiónFijaDescubierto;
+    public String returnInfoString(){
+        return super.returnInfoString() + ", maximoDescubierto=" + maximoDescubierto + ", tipoInteresDescubierto=" + tipoInteresDescubierto + ", comisionFijaDescubierto=" + comisiónFijaDescubierto;
     }
 
     

@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.logic;
 
-import java.util.Arrays;
+import com.ana.bank.models.CuentaBancaria;
 
 /**
  * Esta clase almacena las cuentas registradas en un array. Contiene metodos para buscar en las posiciones 
@@ -52,7 +52,7 @@ public class Banco {
     public String[] listadoCuentas() {
         String[] listado=new String[this.cuentasRegistradas];//creo un array String que recorre el array nuevaCuenta hasta la ultima posicion registrada en este
         for (int i = 0; i < cuentasRegistradas; i++) {//recorre el array
-            listado[i]=this.nuevaCuenta[i].devolverInfoString();//Cada vez que el array pasa por una posicion, se copia la info de esta, gracias a la interfaz Imprimible, al array listadoCuentas
+            listado[i]=this.nuevaCuenta[i].returnInfoString();//Cada vez que el array pasa por una posicion, se copia la info de esta, gracias a la interfaz Imprimible, al array listadoCuentas
         }
         return listado;//al terminar de recorrer el array, devolvera la informacion recogida en el nuevo array.
     }//fin listadoCuentas
@@ -64,7 +64,7 @@ public class Banco {
 
         CuentaBancaria alfa = this.buscarCuenta(IBAN);//hace uso de buscarCuenta y almacena su info en alfa
         if (alfa != null){//si coincide el IBAN introducido con uno de los registrados, entra al if que hace uso de la interfaz imprimible
-            return alfa.devolverInfoString();//al terminar devolvera la informacion recogida en el objeto alfa.
+            return alfa.returnInfoString();//al terminar devolvera la informacion recogida en el objeto alfa.
         }
         return null;//si no coincide el IBAN con ninguno registrado en el array nuevaCuenta, devolvera null.
     }//fin informacionCuenta

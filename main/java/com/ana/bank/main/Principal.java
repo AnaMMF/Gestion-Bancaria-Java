@@ -2,13 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package cuentasBancarias;
+package com.ana.bank.main;
 
 /**
  * En esta clase se mostrara un menu que permite añadir cuentas a un banco, ver los ya registrados, buscar
  * una cuenta en concreto por IBAN, y cambiar su saldo.
  * @author Ana María Moya Fernández
  */
+
+import com.ana.bank.logic.Banco;
+import com.ana.bank.models.*;
 
 import java.util.Arrays;
 import java.util.Scanner;
