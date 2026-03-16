@@ -10,7 +10,7 @@ package com.ana.bank.main;
  * @author Ana María Moya Fernández
  */
 
-import com.ana.bank.logic.Banco;
+import com.ana.bank.logic.Bank;
 import com.ana.bank.models.*;
 
 import java.util.Arrays;
@@ -29,10 +29,10 @@ public class Principal {
         String nombreTitular, apellidosTitular, DNITitular, IBAN, listaAutorizadas, infoCuenta;
         Persona titular;
         double saldo, tipoInteres, comisionMantenimiento, tipoInteresDescubierto, maxDescubierto, comisionDescubierto, cantidad;
-        Banco zeta = new Banco();//creo un nuevo objeto instanciando la clase Banco.
-        CuentaBancaria cuenta = null;//el programa comienza sin registros.
+        Bank zeta = new Bank();//creo un nuevo objeto instanciando la clase Banco.
+        BankAccount cuenta = null;//el programa comienza sin registros.
 
-        do {//para mostrar siempre el menu salvo que se seleccione la opcion 7
+        do {//para mostrar siempre el menu salvo que se seleccione la opción 7
 
             System.out.println("\nDATOS DE UNA CUENTA BANCARIA.\nEscoge una de las siguiente opciones:");
 
@@ -42,7 +42,7 @@ public class Principal {
             switch (opt) {
                 case 1://Abrir una nueva cuenta
                     try {
-                        System.out.println("A continueación se le solicitan los datos del cliente:");
+                        System.out.println("A continuación se le solicitan los datos del cliente:");
 
                         System.out.println("Nombre:");
                         nombreTitular = reader.next();
@@ -97,7 +97,7 @@ public class Principal {
                                 break;
                         }//fin switch tipoCuenta
 
-                        if (zeta.abrirCuenta(cuenta)) {
+                        if (zeta.newAccount(cuenta)) {
                             System.out.println("Se ha abierto la cuenta con exito");
                         } else {
                             System.out.println("Ha habido un error al abrir la cuenta");
@@ -114,7 +114,7 @@ public class Principal {
                         System.out.println("No hay ninguna cuenta registrada.");
                     }else{
                         System.out.println("Listado de cuentas registradas: ");
-                        String arrayAsString = Arrays.toString(zeta.listadoCuentas());
+                        String arrayAsString = Arrays.toString(zeta.listAccounts());
                         System.out.println(arrayAsString);
                     }
                     break;
@@ -123,7 +123,7 @@ public class Principal {
                         System.out.println("Introduce el IBAN");
                         IBAN = reader.next();
 
-                        infoCuenta = zeta.informacionCuenta(IBAN);
+                        infoCuenta = zeta.showAccount(IBAN);
                         if (infoCuenta != null) {
                             System.out.println(infoCuenta);
                         } else {
@@ -139,7 +139,7 @@ public class Principal {
                         System.out.println("Introduce una cantidad");
                         cantidad = reader.nextDouble();
 
-                        if (zeta.ingresoCuenta(IBAN, cantidad)) {
+                        if (zeta.deposit(IBAN, cantidad)) {
                             System.out.println("El ingreso se hizo correctamente");
                         } else {
                             System.out.println("El ingreso no se hizo correctamente");
@@ -153,7 +153,7 @@ public class Principal {
                         System.out.println("Introduce una cantidad");
                         cantidad = reader.nextDouble();
 
-                        if (zeta.retiradaCuenta(IBAN, cantidad)) {
+                        if (zeta.withdraw(IBAN, cantidad)) {
                             System.out.println("La retirada se hizo correctamente");
                         } else {
                             System.out.println("La retirada no se hizo correctamente");
@@ -164,7 +164,7 @@ public class Principal {
                         System.out.println("Introduce el IBAN");
                         IBAN = reader.next();
 
-                        saldo = zeta.obtenerSaldo(IBAN);
+                        saldo = zeta.showBalance(IBAN);
                         if (saldo != -1) {
                             System.out.println("El saldo es: " + saldo);
                         } else {

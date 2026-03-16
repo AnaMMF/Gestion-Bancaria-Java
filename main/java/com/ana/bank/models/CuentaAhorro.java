@@ -8,7 +8,7 @@ package com.ana.bank.models;
  * En esta clase, que hereda de CuentaBancaria, se registra el interes que tendra este tipo de cuenta.
  * @author Ana María Moya Fernández
  */
-public class CuentaAhorro extends CuentaBancaria {
+public class CuentaAhorro extends BankAccount {
     
     private double tipoInteresAnual;
 

@@ -8,7 +8,7 @@ package com.ana.bank.models;
  * En esta clase, que hereda de CuentaBancaria, se registra entidades autorizadas para cobrar recibos de la cuenta.
  * @author Ana María Moya Fernández
  */
-public abstract class CuentaCorriente extends CuentaBancaria {
+public abstract class CuentaCorriente extends BankAccount {
     
     private String listaEntidades;
 

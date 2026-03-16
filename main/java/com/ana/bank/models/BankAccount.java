@@ -10,7 +10,7 @@ import com.ana.bank.interfaces.Printable;
  * En esta clase, que es clase padre, se implementa la interfaz Imprimible.
  * @author Ana María Moya Fernández
  */
-public abstract class CuentaBancaria implements Printable {
+public abstract class BankAccount implements Printable {
     
     private Persona titular;
     private double saldo;
@@ -22,7 +22,7 @@ public abstract class CuentaBancaria implements Printable {
      * @param saldo
      * @param IBAN 
      */
-    public CuentaBancaria(Persona titular, double saldo, String IBAN) {
+    public BankAccount(Persona titular, double saldo, String IBAN) {
         this.titular = titular;
         this.saldo = saldo;
         this.IBAN = IBAN;
@@ -36,11 +36,11 @@ public abstract class CuentaBancaria implements Printable {
         this.titular = titular;
     }
 
-    public double getSaldo() {
+    public double getBalance() {
         return saldo;
     }
 
-    public void setSaldo(double saldo) {
+    public void setBalance(double saldo) {
         this.saldo = saldo;
     }
 
